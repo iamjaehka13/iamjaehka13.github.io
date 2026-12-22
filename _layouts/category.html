@@ -5,6 +5,9 @@ layout: page
 {% include lang.html %}
 
 {% assign category_posts = page.posts %}
+{% if page.title == 'CS231n' %}
+  {% assign category_posts = category_posts | sort: 'lecture_number' %}
+{% endif %}
 {% assign category_count = category_posts | size %}
 {% assign sub_categories = '' | split: '' %}
 {% assign direct_post_count = 0 %}
@@ -35,11 +38,17 @@ layout: page
 
 {% assign sub_categories = sub_categories | sort_natural %}
 
+{% if page.title == 'CS231n' %}
+  {% include cs231n-index.html lectures=category_posts %}
+{% endif %}
 <section class="category-library" aria-labelledby="category-library-title">
   <header class="category-library__header">
     <div class="category-library__heading">
       <h1 id="category-library-title">{{ page.title }}</h1>
       <span>{{ category_count }} post{% unless category_count == 1 %}s{% endunless %}</span>
+      {% if page.title == 'CS231n' %}
+        <a class="cs-view-link" href="#notes">필기 보기</a>
+      {% endif %}
     </div>
   </header>
 

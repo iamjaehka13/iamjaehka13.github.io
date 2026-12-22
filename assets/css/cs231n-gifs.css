@@ -1,0 +1,400 @@
+/* Lecture figures. The slide link remains the fallback without JavaScript. */
+article .content a.cs-gif-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 2px;
+  cursor: zoom-in;
+  overflow: hidden;
+  scroll-margin-top: 5rem;
+}
+
+.cs-gif-frame :is(img, canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cs-gif-frame img[hidden] { display: none !important; }
+
+.cs-gif-controls,
+.cs-gif-tools,
+.cs-gif-nav,
+.cs-gif-tabs {
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+.cs-gif-controls {
+  margin: .25rem 0 1rem;
+  justify-content: center;
+  gap: .25rem;
+}
+
+/* Keep source captions visually attached to the figure when controls are inserted. */
+.content .cs-gif-controls:has(+ em) { margin-bottom: .15rem; }
+.content .cs-gif-controls + em {
+  display: block;
+  padding: .2rem 0;
+  color: #b7b0a6;
+  font-size: .86rem;
+  line-height: 1.6;
+  font-style: normal;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.cs-gif-tabs { margin-right: auto; }
+.cs-gif-tools {
+  justify-content: flex-end;
+  gap: 1rem;
+  margin: .15rem 0 .7rem;
+  font-size: .875rem;
+}
+
+.cs-gif-tools a {
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.cs-note-jump, select.cs-note-peek {
+  color-scheme: dark;
+  border: 0;
+  border-radius: 0;
+  color: #ffda83;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.cs-note-jump {
+  margin-right: auto;
+  width: 8.4rem;
+  min-height: 2.6rem;
+}
+select.cs-note-peek { width: 4.6rem; }
+:is(.cs-note-jump, .cs-note-peek) option { background: #141413; color: #f5f0e6; }
+.cs-gif-frame:has(img[data-pages]) + .cs-gif-controls .cs-gif-count { min-width: 6.8rem; }
+
+.cs-gif-controls button,
+.cs-gif-tools button,
+button.cs-gif-motion {
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #bcbab5;
+  font: inherit;
+  font-size: .875rem;
+  min-height: 2.6rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cs-gif-controls button:is(:hover, :focus-visible),
+.cs-gif-tools button:is(:hover, :focus-visible),
+button.cs-gif-motion:is(:hover, :focus-visible) {
+  color: #fff;
+}
+
+.cs-gif-tabs button {
+  min-width: 2.7rem;
+  position: relative;
+}
+
+.cs-gif-tabs button[aria-pressed="true"] {
+  color: #fff;
+  font-weight: 600;
+}
+
+.cs-gif-tabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 16% .3rem;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.cs-gif-nav button { width: 2.55rem; }
+.cs-gif-nav svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs-gif-nav [data-op="play"] svg { stroke-width: 2.7; }
+.cs-gif-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.cs-gif-count {
+  min-width: 4.75rem;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  color: #bab7b1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cs-gif-zoom {
+  margin: auto;
+  padding: 1rem;
+  color: #f5f0e6;
+  background: #121211;
+  border: 1px solid #333;
+  border-radius: 3px;
+  width: min(96vw, 1350px);
+  max-width: 98vw;
+  max-height: 96dvh;
+  overflow: auto;
+}
+
+.cs-gif-zoom::backdrop { background: #000d; }
+.cs-gif-zoom .cs-gif-controls { margin: .25rem 0 0; }
+.cs-gif-zoom .cs-gif-tools { margin: 0 0 .25rem; }
+.cs-gif-zoom [data-op="zoom"] { display: none; }
+.cs-gif-stage {
+  overflow: auto;
+  max-height: calc(94dvh - 9rem);
+  overscroll-behavior: contain;
+}
+
+.cs-gif-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(94dvh - 9rem);
+  margin: auto;
+  object-fit: contain;
+}
+
+.cs-actual canvas { width: auto; max-width: none; max-height: none; }
+body:has(.cs-gif-zoom[open]) { overflow: hidden; }
+
+@media (max-width: 580px) {
+  /* A long SVM loss or adjacent lecture title must not widen the player viewport. */
+  article .content li > mjx-container:not([display]) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+  .post-navigation a p { overflow-wrap: anywhere; }
+
+  .cs-gif-zoom { padding: .7rem; }
+  .cs-gif-stage, .cs-gif-stage canvas { max-height: calc(94dvh - 9rem); }
+  .cs-actual canvas { max-height: none; }
+  .cs-gif-tabs button,
+  .cs-gif-nav button { min-height: 2.75rem; width: 2.5rem; }
+  .cs-gif-count { min-width: 4.1rem; }
+}
+
+@media (max-width: 360px) {
+  .cs-gif-controls { gap: 0; }
+  .cs-gif-tabs button,
+  .cs-gif-nav button { min-width: 2.15rem; width: 2.15rem; }
+  .cs-gif-count { min-width: 3.9rem; }
+}
+
+/* Lecture index. Use the blog's ink and one yellow pen stroke. */
+.cs-notebook {
+  max-width: 76rem;
+  margin: 1.3rem auto 4rem;
+  padding: 0 clamp(.4rem, 1.7vw, 2rem);
+}
+.cs-notebook > header, .cs-topic, .cs-continue {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+.cs-notebook > header {
+  padding: 1.15rem 0 1.4rem;
+  border-bottom: 1px solid #373532;
+  color: #c2bcb2;
+}
+.cs-notebook h1, .cs-topic h2 {
+  margin: 0;
+  letter-spacing: -.03em;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.cs-notebook h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+.cs-reader .content { margin: 0; }
+.cs-reader .cs-topic a { border-bottom: none; }
+.cs-notebook a, .cs-view-link, .cs-continue a, .cs-course-link {
+  color: inherit;
+  border: none;
+  text-decoration: none;
+}
+.cs-view-link, .cs-topic > a {
+  color: #c7c3ba;
+  white-space: nowrap;
+  margin-left: auto;
+  font-size: .9rem;
+}
+.cs-notebook a:is(:hover, :focus-visible), .cs-course-link:hover,
+.cs-view-link:hover, .cs-continue a:hover { color: #ffda83; }
+.cs-sheets {
+  display: grid;
+  grid-template-columns: minmax(12rem, 22%) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-top: 2rem;
+}
+.cs-lessons a {
+  display: flex;
+  align-items: baseline;
+  gap: .95rem;
+  padding: .55rem 0;
+  line-height: 1.6;
+  font-size: .96rem;
+  color: #c3bfb9;
+}
+.cs-lessons a span:first-child {
+  font: .84rem ui-monospace, monospace;
+  color: #a29c95;
+}
+.cs-lessons a[aria-current] { color: #fffaf1; font-weight: 600; }
+.cs-lessons a[aria-current] span:first-child { color: #ffda83; }
+.cs-lessons a[aria-current] span:last-child, .cs-course-link + h1 span {
+  position: relative;
+}
+.cs-lessons a[aria-current] span:last-child::after, .cs-course-link + h1 span::after {
+  content: "";
+  position: absolute;
+  inset: auto -3px -.28rem;
+  height: .42rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 8' preserveAspectRatio='none'%3E%3Cpath fill='%23ffda83' d='M2 5Q65 0 135 2L159 3Q162 5 151 5Q71 3 5 7Q0 7 2 5'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.cs-topic {
+  margin: .2rem 0 1.35rem;
+}
+.cs-topic h2 { font-size: clamp(1.25rem, 1.95vw, 1.8rem); }
+.cs-topic h2 span { color: #b8b1a7; font-weight: 400; margin-right: .3em; }
+.cs-notebook .cs-gif-controls { margin-top: .55rem; }
+.cs-picker, .cs-notebook[hidden] + .category-library .cs-view-link[href="#notes"] { display: none; }
+.cs-notebook[hidden] + .category-library .cs-view-link { font-size: .92rem; }
+.cs-notebook[hidden] + .category-library .category-library__heading {
+  display: flex;
+  gap: .65rem;
+  justify-content: start;
+}
+.cs-notebook + .category-library .category-record-card h3 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.cs-notebook[hidden] + .category-library .category-library__heading > span { margin-right: auto; }
+
+/* In a post, keep the compact title and the link back to the selected note together. */
+.cs-course-link {
+  display: inline-block;
+  margin: 1.2rem 0 .75rem;
+  color: #c5bfb5;
+  font-size: .9rem;
+}
+.cs-course-link + h1 {
+  margin: 0 0 1.25rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.cs-course-link + h1 span { white-space: nowrap; margin-right: .08em; }
+.cs-restore {
+  display: flex;
+  gap: .7rem;
+  align-items: baseline;
+  width: fit-content;
+  max-width: 100%;
+  margin: -.25rem 0 1rem;
+  font-size: .93rem;
+  line-height: 1.55;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.cs-restore span {
+  color: #c0bbb3;
+  white-space: normal;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.content[data-note-title] :is(h2, h3)[id] { scroll-margin-top: 4.25rem; }
+#toc-wrapper > h2:has(.cs-note-peek) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#toc-bar .cs-note-peek, #toc-wrapper .cs-note-peek, [data-note-tools] .cs-note-peek {
+  flex: none;
+  padding: 0 .6rem;
+  margin-left: auto;
+  min-height: 2.55rem;
+  border: 0;
+  color: #ffda83;
+  font: inherit;
+  font-size: .9rem;
+  background: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#toc-wrapper .cs-note-peek { min-height: 2rem; }
+.cs-note-peek:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .28rem; }
+.cs-note-peek[aria-busy] { opacity: .6; cursor: progress; }
+html:has(.cs-gif-frame:target) { scroll-behavior: auto; }
+article .content[data-note-title] .img-link:not(.cs-gif-frame) img {
+  aspect-ratio: auto 16 / 9;
+  object-fit: contain;
+}
+article:has(.cs-course-link) :is(.post-desc, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; }
+.cs-continue {
+  justify-content: space-between;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #393633;
+}
+.cs-continue a { max-width: 48%; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.55; }
+.cs-continue a[rel="next"] { text-align: right; margin-left: auto; }
+.cs-continue span { display: block; margin-bottom: .3rem; font-size: .9rem; color: #ffda83; }
+body:has(.cs-continue) .post-navigation { display: none !important; }
+
+@media (max-width: 880px) {
+  .cs-notebook { margin-top: .35rem; padding: 0; }
+  .cs-notebook > header { gap: .65rem; padding: .85rem 0; }
+  .cs-notebook > header span { font-size: .92rem; }
+  .cs-sheets { display: block; margin-top: .5rem; }
+  .cs-lessons { display: none; }
+  .cs-picker {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid #302f2c;
+  }
+  .cs-picker :is(button, select) {
+    color: #efebe2;
+    background: #070707;
+    border: 0;
+    border-radius: 0;
+    min-height: 2.8rem;
+  }
+  .cs-picker select { flex: 1; min-width: 0; font-size: 1rem; }
+  .cs-picker button { padding: 0; width: 2.6rem; font-size: 1.55rem; line-height: 1; }
+  .cs-picker button:disabled { opacity: .35; }
+  .cs-topic { margin: 1.4rem 0 1rem; gap: .65rem; }
+  .cs-topic h2 span { display: none; }
+  .cs-topic > a { font-size: .81rem; }
+  .cs-continue { font-size: .94rem; }
+}

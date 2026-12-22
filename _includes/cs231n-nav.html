@@ -1,0 +1,26 @@
+{% assign lectures = site.categories.CS231n | where_exp: 'post', 'post.lecture_number' | sort: 'lecture_number' %}
+{% for lecture in lectures %}
+  {% if lecture.url == page.url %}
+    {% unless forloop.first %}
+      {% assign before = forloop.index0 | minus: 1 %}
+      {% assign earlier = lectures[before] %}
+    {% endunless %}
+    {% assign later = lectures[forloop.index] %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+<nav class="cs-continue" aria-label="CS231n 강의 순서">
+  {% if earlier %}
+    <a rel="prev" href="{{ earlier.url | relative_url }}">
+      <span>← {{ earlier.lecture_number }}강</span>
+      {{ earlier.title | split: ' - ' | last | escape }}
+    </a>
+  {% endif %}
+  {% if later %}
+    <a rel="next" href="{{ later.url | relative_url }}">
+      <span>{{ later.lecture_number }}강 →</span>
+      {{ later.title | split: ' - ' | last | escape }}
+    </a>
+  {% endif %}
+</nav>

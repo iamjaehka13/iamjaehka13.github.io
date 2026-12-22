@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta
     name="viewport"
-    content="width=device-width, user-scalable=no initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
   >
 
   {%- capture seo_tags -%}
@@ -92,6 +92,19 @@
     rel="stylesheet"
     href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}?v={{ theme_css_version }}"
   >
+
+  {% assign cs231n_index = false %}
+  {% if page.layout == 'category' and page.title == 'CS231n' %}
+    {% assign cs231n_index = true %}
+    <script defer src="{{ '/assets/js/cs231n-index.js' | relative_url }}?v={{ theme_css_version }}"></script>
+  {% endif %}
+  {% if page.lecture_number or cs231n_index %}
+    <link rel="stylesheet" href="{{ '/assets/css/cs231n-gifs.css' | relative_url }}?v={{ theme_css_version }}">
+    <script defer src="{{ '/assets/js/cs231n-gifs.js' | relative_url }}?v={{ theme_css_version }}"></script>
+  {% endif %}
+  {% if page.lecture_number %}
+    <script defer src="{{ '/assets/js/cs231n-reading.js' | relative_url }}?v={{ theme_css_version }}"></script>
+  {% endif %}
 
   <!-- Web Font -->
   {% if site.public_visitors.endpoint and site.public_visitors.endpoint != empty %}

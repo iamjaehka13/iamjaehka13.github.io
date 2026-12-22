@@ -1,0 +1,50 @@
+{% assign notes = include.lectures | where_exp: 'lecture', 'lecture.lecture_note' %}
+<section class="cs-notebook" aria-labelledby="cs-course-title" hidden>
+  <header>
+    <h1 id="cs-course-title">CS231n</h1>
+    <span>강의 노트</span>
+    <a class="cs-view-link" href="#covers">표지 보기</a>
+  </header>
+
+  <div class="cs-sheets">
+    <nav class="cs-lessons" aria-label="CS231n 필기 목록">
+      {% for lecture in notes %}
+        <a href="#lecture-{{ lecture.lecture_number }}">
+          <span>{{ lecture.lecture_number | prepend: '0' | slice: -2, 2 }}</span>
+          <span>{{ lecture.lecture_note.title | escape }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="cs-reader">
+      <div class="cs-picker">
+        <button type="button" aria-label="이전 필기" data-move="-1">‹</button>
+        <select aria-label="필기 선택">
+          {% for lecture in notes %}
+            <option value="#lecture-{{ lecture.lecture_number }}">
+              {{ lecture.lecture_number }}강　{{ lecture.lecture_note.title | escape }}
+            </option>
+          {% endfor %}
+        </select>
+        <button type="button" aria-label="다음 필기" data-move="1">›</button>
+      </div>
+      <div class="content">
+        {% for lecture in notes %}
+          {% assign note = lecture.lecture_note %}
+          {% assign topic = lecture.title | split: ' - ' | last %}
+          {% assign url = lecture.url | relative_url %}
+          <section data-lecture="{{ lecture.lecture_number }}" hidden>
+            <div class="cs-topic">
+              <h2><a href="{{ url }}"><span>{{ lecture.lecture_number }}강</span> {{ topic | escape }}</a></h2>
+              <a href="{{ url }}#cs231n-example" data-read-note>본문에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="img-link" id="cs-figure-{{ lecture.lecture_number }}" href="{{ url }}#cs231n-example">
+              <img loading="lazy" src="{{ note.source | relative_url }}" alt="{{ note.title | escape }} 원본"
+                data-steps="{{ note.steps | relative_url }}" data-steps-alt="{{ note.alt | escape }}">
+            </a>
+          </section>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
